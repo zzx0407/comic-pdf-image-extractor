@@ -19,7 +19,7 @@ Windows 10 桌面小工具：把漫画 PDF 里内嵌的图片按页序提取出�
 
 ## 直接使用
 
-运行 `ComicPDFImageExtractor.exe` 即可，支持 64 位 Windows 10（Windows 11 同样可用），不需要安装 Python。
+发布包里的 `ComicPDFImageExtractor.exe` 解压后即可运行，支持 64 位 Windows 10（Windows 11 同样可用），不需要安装 Python。源码仓库不提交预编译二进制，需要时可按下方步骤从源码重新打包。
 
 1. 把 PDF 或文件夹拖到窗口上方拖拽区，或点“选择 PDF 文件” / “选择文件夹”。
 2. 需要的话切换底部“输出位置”。
@@ -40,24 +40,24 @@ Windows 10 桌面小工具：把漫画 PDF 里内嵌的图片按页序提取出�
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+.\\.venv\\Scripts\\python.exe app.py
 ```
 
 运行测试（需要桌面会话，GUI 测试会创建隐藏 Tk 窗口）：
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt
+.\\.venv\\Scripts\\python.exe -m pytest -q
 ```
 
 重新打包 Windows 单文件 exe：
 
 ```powershell
-.\build.ps1
+.\\build.ps1
 ```
 
-产物在 `dist\ComicPDFImageExtractor.exe`。
+产物在 `dist\\ComicPDFImageExtractor.exe`。
 
 ## 项目结构
 
@@ -66,9 +66,6 @@ ComicPDFImageExtractor/
 ├─ app.py                  # Tkinter 界面、拖拽、队列与后台提取线程
 ├─ extractor.py            # PDF 图片提取核心（PyMuPDF）
 ├─ assets/
-│  ├─ icon.ico             # 应用图标（首次运行 build.ps1 时自动生成）
-│  ├─ icon.png             # 图标预览
-│  ├─ screenshot.png       # 界面截图原图
 │  └─ interface-preview.svg # 界面预览图（README 展示用）
 ├─ tools/make_icon.py      # 生成图标的小脚本（Pillow）
 ├─ tests/
@@ -81,6 +78,8 @@ ComicPDFImageExtractor/
 ├─ THIRD_PARTY_NOTICES.md  # 第三方组件与许可声明
 └─ README.md
 ```
+
+应用图标 `assets/icon.ico` 默认不提交到仓库，首次运行 `build.ps1` 或 `tools/make_icon.py` 时会自动生成。
 
 ## 实现参考
 
