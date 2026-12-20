@@ -40,24 +40,24 @@ Windows 10 桌面小工具：把漫画 PDF 里内嵌的图片按页序提取出�
 
 ```powershell
 python -m venv .venv
-.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
-.\\.venv\\Scripts\\python.exe app.py
+./.venv/Scripts/python.exe -m pip install -r requirements.txt
+./.venv/Scripts/python.exe app.py
 ```
 
 运行测试（需要桌面会话，GUI 测试会创建隐藏 Tk 窗口）：
 
 ```powershell
-.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt
-.\\.venv\\Scripts\\python.exe -m pytest -q
+./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+./.venv/Scripts/python.exe -m pytest -q
 ```
 
 重新打包 Windows 单文件 exe：
 
 ```powershell
-.\\build.ps1
+./build.ps1
 ```
 
-产物在 `dist\\ComicPDFImageExtractor.exe`。
+产物在 `dist/ComicPDFImageExtractor.exe`。
 
 ## 项目结构
 
